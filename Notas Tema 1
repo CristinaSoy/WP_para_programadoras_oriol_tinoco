@@ -1,0 +1,383 @@
+# WP para programadores:
+**Nota 1: Para importar ficheros en el local:**
+Ocion 1: En este fichero cambiar los maximos para poder aumentar los mb que suben
+	C:\Users\formacio\Local Sites\lloc-exemple\conf\php\php.ini.hbs
+
+```php
+  ; Maxes
+  max_execution_time = 1200
+  max_input_time = 600
+  max_input_vars = 4000
+  memory_limit = 256M
+  post_max_size = 1000M
+  max_file_uploads = 20
+  output_buffering = 4096
+```
+Para que entre en vigor hay que reiniciar el gestor.
+
+Opcion 2: copiar los ficheros en wp-content 
+themas y plugins
+y importar la base de datos
+
+**Nota 2: Para redireccionar al user dependiendo de su origen usar add_filter en functions.php**
+ 
+Local by Flywheel para instalar en local. 
+Necesita un par de Gb libres para funcionar
+
+Si lo pide instalar el Microsoft Visual C++
+
+Extensiones recomendadas.
+- PHP Intelephense de Intelephense  
+- WordPress Snippet de Elev8 Web Studio  
+- PHP Debug de Xdebug  
+- Prettier de Prettier : Puede dar algun problema en algunos lenguajes pq es muy estricto. Si se producen warnings inexplicables, deshabilitarlo y comprobar los warnings. Para evitar eso puedes configurarlo detalladamente para cada lenguaje.  
+
+- Bruno de Bruno : una alternativa a Postman, funciona desde el VSC
+  
+--------
+**Iniciarse en Local**
+Crear new web, en Advanced Opctions : fijarse en la ruta en local 
+**Custom:** 
+Enlace CDMon: https://admin.cdmon.com/ca/hosting/gestionar?dades[dom]=slicingpie.es
+
+- **PHP Version:** PHP 8.5.1 - ha de ser la misma que la de la web -   
+- **Web Server:** Apache mejor - ha de ser el mismo que el del hosting: Apache 2.4.66-1~deb11u1  
+**Nota**: **Apache** y **Nginx** son programas que reciben peticiones - HTTP (cuando alguien entra a una web) y devuelven la respuesta (el HTML, imágenes, etc.).  
+	Apache — el más clásico y usado históricamente. Laravel funciona bien con él.  
+	Nginx — más moderno y rápido, especialmente con mucho tráfico simultáneo.  
+	En Laravel se usa php artisan serve 
+
+- **Database:** Maria DB - ha de ser la misma que la del hosting. CDMon MariuaDB10.11.13
+
+-------
+WP Username: Ciber - nunca admin ni root
+WP PW: la mia
+Advanced Options: -
+Idioma: evitar no solidos (catalán)
+--------
+Firewall permitir redes públicas
+
+-------
+En Visual Studio Code:
+
+Abrir la carpeta PUBLIC
+C:\Users\formacio\Local Sites\lloc-exemple\app\public
+
+Para reducir riesgo ataques de fuerza y evitar que consuma ancho de banda cambiar:
+- la ruta de wp-admin por una que nadie use - cambiarlo en el panel de CD Mon en el HTAccess
+- el puerto de DB 3306 por otro
+- el puerto SSH
+----------------
+**wp-content**
+Aqui se guardan los elementos propios de la web pero pueden saturar el hosting de contenido.Válido para streaming.
+Poner los elementos de peso SIO sistemas de almacenamiento en frio: son mucho más baratos aunque se cargan con una cierta latencia. 6€/Thera
+
+--------------
+**wp-includes:** no se toca nunca
+
+--------------
+
+## .htaccess:
+en general no se toca. WP se ocupa de todo, salvo algun caso especial
+Asegurarse de que la intruccion 
+**RewriteEngine On**
+Funciona con expresiones regulares (revisarlas)
+Cambios en este fichero puede generar  errores. bajarse vbersion de la plantilla estandar y comparar
+
+##Otros ficheros
+**.index**
+blablabla
+
+**local-xdebuginfo.php**
+no se sube a produccion
+
+**php.ini**
+donde sea que este tiene que tener habilitada el 
+short-tags = off para evitar la opcion de **<?** en lugar de **<?php** que es mala practica por vulnerabilidad
+
+
+## wp-config.php
+nunca:
+- nombre facil de la DB
+- mismo pw
+
+**Atencion** nunca comitear este archivo. usar las vbles de entorno de github
+
+DB_CHARSET: SIEMPRE utf8: En la DB atencion
+
+ATENCIO: al borrar registros en la DB no olvidera el WHERE en el DELETE
+
+### configuracion de la db en el provedor de Hosting
+Configuración recomendable si el hosting lo permite:
+- Distintos server para db y para web
+- restringimos acceso a la db solo desde la misma maquina a menos que nos conectemos mediante vpn simulando ed local
+- otra opcion decir solo te dejo conectarte desde otro maquina si tiene determinada ip
+
+
+
+**$table_prefix = 'wp_';** recomienda cambiar este prefijo por seg. habrá que cambiarlo tb en la config de las tablas de wp que ya se ha instalado.
+
+**Aqui se define el directorio donde esta ubicado wp si no es el estandar:**
+/** Absolute path to the WordPress directory. */
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', __DIR__ . '/' );
+}
+
+## wp-cron:
+permite gestionar el periodo de actualizacion
+
+## wp-mail.php
+para evitar ser considerado spam, desde el hosting:
+**En el servidor DNS** 
+Configurar:
+- SPF
+- DKIM
+- DMARC
+- PTR
+Revisar que no estamos en una blacklist: **Mrtollbox** y **isnotspam** herramientas gratis
+Otra opción de pago servidor de correo de google (Google workspace) o protonmail: gestionan el envío sin tener que darles datos.
+En todo caso no recomienda mailchimp y similares.
+
+## wp-settings: 
+no se ha de tocar.
+es donde se almacena toda la config existente y la que tu hayas cambiado. Se actualiza solo.
+
+# Crear repo en Git y subir ficheros
+
+## Dentro de la carpeta public/
+- git init
+- git add .
+- git commit -m "First Commit"
+
+- git remote add origin https://github.com/CristinaSoy/wp-project-oriol.git
+- git branch -M main
+- git push -u origin main
+
+## Atención gitignore antes de subir los ficheros
+ver apuntes https://classroom.google.com/w/ODQyMzkwMTg2MDAz/t/all
+pag 66 y 70
+.gitignore cuelga del mismo sitio que wp-content
+
+## Varios
+
+Ficheros demasiado grandes: usar Git LFS
+**el gitignore no funciona:**
+Limpiar cache.  ver apuntes 75
+
+## WP-CONFIG ver apuntes pag 78
+
+**Modo depuracion (WP-DEBUG)** - PAG 79
+
+**Configuracion en hosting** copiado de la pizarra
+	memory-limit 		512M
+	max_execution_time 	300
+	max_input_time 		300
+	post_max_size 		256M
+	upload_max_flesize 	256M
+	short_open_tags 	off
+
+**mu-plugins/** albergan los plugins obligatorios, no desactivables desde el panel, para plugins criticos. No tocarla
+
+**Comnposer** usarlo para gestionar las actualizaciones del nucleo de WP
+
+## Tablas de WP 
+https://classroom.google.com/w/ODQyMzkwMTg2MDAz/t/all
+Tema 1.
+apuntes pag 90.
+En general no se han de tocas las tablas, los cambios han de ser por la interface grafica. En caso de errores y problemas se pueden localizar por tablas..
+
+Para acceder a las tablas usar phpMyAdmin o adminer.php
+**users y roles**
+los roles estan en wp_usermeta, no en wp_users
+wp_comments y wp_commentsmeta: en caso de ataque trucante la tabla entera. vaciarlas
+**que hacer si pierdes la credencial?** obtener un hash de 1234, ponerlo en la db para el usuario en cuestion, con pv 1234 acceder y cambiar pw
+
+**para hacer admin a un user en la tabla wp_usermeta**
+meta_key:			valor:
+---------------     --------------------------------
+wp_capabilities		a:1:{s:13:"administrator";b:1;
+wp_user_level		10
+
+Consultas con phpMyAdmin/Adminer: ver pag 97
+Buenas prácticas: pag 98
+
+--------------
+
+# Tema 2 - Plugins
+----------------
+restaurar anotaciones final sesion  2
+WP no permite pluggins 100% de pago en su market de WP.
+
+## Seleccion de plugins
+### Suite Básica:
+- Adapta RGPD
+- Contact Form 7
+- Social media Auto publish: requiere alta como programador en la RRSS, exigen desarrollar aplicacion y que la autoricen. Tardan 15d - 1 mes
+- Wordfence
+
+### Plugins de desarrollo: pag 48. Tema 2. Plugins
+Cuando se suba a producción estos plugins se deben desactivar!!
+- **Query Monitor:** herramienta para desarrolladores. es como un esquema de la web. Muestra de forma organizada las funciones, hooks, y miles de cosas. Para acceder hacer click en los números arriba a la derecha del la opción [+] Añadir en Plugins
+- **Debug Bar:** aparece la etiqueta debug arriba a la dcha. junto al perfil
+- **WP Reset** borra contenido fake y otros elementos de prueba creados durante la fase de desarrollo para limpiar el site antes de subirlo a produccion. Usarlo solo en desarollo. La version free tiuene menos opciones de personalizar el borrado que las pro. En todo caso el tema hijo no se borraría. Es una herramienta muy utilizada. La opcion *Snapshots** hacen una copia de toda la base de datos. En teoria seria innecesario porque el proveedor de hosting tiene que ofrecer backups aunque normalmente se alojan en el mismo servidor, o en el mismo edificio.
+- **FakerPress** En settings tambien se pueden eliminar datos fakes aunque no es tan eficaz como el WP Reset
+- NOTA: generador_de_DNIs es una web donde puedes crear datos falsos de dnis, cuentas corrientes y targetas para testing. Importante usarlo solo en modo debug y en local. De lo contrario tendras problemas con los sistemas de pago. 
+- **Theme Check de WP:** controla que el tema cumpla las especificaciones técnicas de WP.
+- **Log Deprecated Notices** de Andrew Nacin: es opcional porque muchos hostings ya tienen esta funcionalidad. No creo que sea necesario.
+
+### Optimización de imagenes:
+- **Imagify image** convierte las imagenes a formato **webp** (recomendado). Te has de registrar para que te envien la API Key para poder acceder a Settings. En settings seleccionar **Lossless compresion** / Guardar cambios.
+
+Hacia el final de settings Select Folders for optimization : seleccionar:
+-> Sites root y 
+-> wp-content 
+La opcion de seleccionarlos se activa cuando te situas encima de la etiqueta del texto)
+Si cambia el tema, habrá que cambiarlo aquí también.
+  
+### Otros para copias
+Muchos hostings ofrecen estas funcionalidades de forma más efiucaz sin necesidad de cargar la web con plugins
+- updraftplus
+- duplicator
+- WP migrate
+
+## Crear un plugin pag 66
+
+Ha de tener una cabecera con comentarios de detalle claramente los elementos propios de un plugin para que WP reconozca el fichero principal de un plugin precedido de un bloc de comentario especial /**
+**Exercici 4 :** crea pie de pagina personalizado. Descargar la carpeta con los dos ficheros, el del plugin principal y su Readme.md, y grabarlo dentro de wp-content/.../plugins/
+
+Util cuando el tema freemium no te lo permite.
+```php
+	<?php
+	/**
+	 * Plugin Name: Missatge Footer Personalitzat
+	 * Plugin URI: https://exemple.com/plugins/missatge-footer
+	 * Description: Afegeix un missatge personalitzat al peu de pàgina del lloc
+	 * Version: 1.0.0
+	 * Author: Els Teus Noms
+	 * Author URI: https://exemple.com
+	 * License: GPL v2 or later
+	 * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+	 * Text Domain: missatge-footer-personalitzat
+	 * Domain Path: /languages
+	 *
+	 * @package Missatge_Footer_Personalitzat
+	 * @since 1.0.0
+	 */
+	
+	// Evita que el fitxer es carregui directament
+	if (!defined('ABSPATH')) {
+	    exit;
+	}
+```
+La instruccion:
+**if(!defined('ABSPATH')) {exit;}** sirve para bloquear el acceso desde la url
+Se definen las rutas en constantes:
+
+```php
+// Definir constants del plugin
+define('MISSATGE_FOOTER_PLUGIN_DIR', plugin_dir_path(__FILE__));
+define('MISSATGE_FOOTER_PLUGIN_URL', plugin_dir_url(__FILE__));
+define('MISSATGE_FOOTER_PLUGIN_VERSION', '1.0.0');
+```
+Se declara la clase principal, empezando por el constructor. El constructor: nunca retorna nada, nunca es privado
+Y todas las funciones.
+Ver el fichero completo en Ex. 4 
+
+## Estructura de ficheros de un plugin pro
+
+Ver apuntes pag 73 y sgtes.
+
+Antipirateria: se graban numeros de serie dispersos en wp-options que no sean fáciles de localizar para controlar las versiones.
+
+
+
+-------------------
+# Modificar wp mediante Hooks. Fichero functions.php 
+------------------
+Apuntes: https://classroom.google.com/w/ODQyMzkwMTg2MDAz/t/all
+Tema 2. Plugins pag 38 y desde pag. 33
+
+En WP las **funciones** se declaran en **pascal_case** y las **Clases** en **UpperCamelCase**
+Las funciones personalizadas se declaran en hooks.
+Hay dos tipos de hooks:
+- los que tienen que ver con el ciclo de vida de wp: add_action
+- los demas: add_shortcode
+- add_filter: son filtros que se aplican cuando se cargan los bloques.pe.excerpt_length
+
+## Personalizar menu inicial:
+Al principio, despues del if inicial: y de 
+
+add_action( 'after_setup_theme', 'twentytwentyfive_post_format_setup' );
+
+Añadir la funcion que crea los menus y el hook que añade esta función:
+
+1) funcio de inici personalitzada
+```php
+function registrar_els_meus_menus()
+{
+	register_nav_menus([
+		'menu-principal' => 'Menú Principal (capçalera)',
+		'menu-legal'     => 'Menú Legal (peu de pàgina)',
+	]);
+}
+```
+2) Decirle a WP que tiene que añadir esta función al hook de inicio.
+   
+```php
+// Enlace con el Hook INIT de WP
+add_action('init', 'registrar_els_meus_menus');
+```
+Ver la doc oficial de WP el detalle de todos los hooks.
+
+## Shortcut
+Permet usar [any_actual] en continguts
+```php
+	function shortcode_any_actual()
+	{
+		return date('Y');
+	}
+	add_shortcode('any_actual', 'shortcode_any_actual');
+```
+Para añadirlo en cualquier contenido desde la interficie gráfica añadir el shotcut entre corchetes en el modo edicion
+[any_actual]
+
+## Añadir notificacion en el maner de administración
+```php
+	// Definir el mensaje
+	function afegir_missatge_admin()
+	{
+		echo 'Benvingut/da al panell d’administració!';
+	}
+	//invocarlo, añadirlo al hook para que se ejecute 
+	add_action('admin_notices', 'afegir_missatge_admin');
+```
+El hook del panel de administrador se llama **admin_notices**
+
+## Cambiar un atributo de un bloque: add_filter
+```php
+	function modificar_longitut_extracte($longitud){
+		return 25;
+	}
+	// nuevo hook
+add_filter("excerpt_length", "modificar_longitut_extracte");
+```
+**Nota pag.43 apuntes:** aunque ha detallado dos archivos dentro de inc/ como ejemplo, no se han de tocar nunca. Los cambios van todos en functions.php
+
+## Protegerse de los comentarios:
+En ajustes seleccionar todas las opciones que dificulten los comentarios. son una fuente de spam y problemas.casinos, porno.imagenes y otros elementos que colapsan la DB.
+
+Además, los bots saben como saltarse los formularios y van directamente al endpoint, por eso, en cada uno de los post y entradas en edicion/comentarios  dejar en cerrado y solo permitir los pungbacks y trackbacks
+
+
+Ver apuntes Tema 2 plugins pag. 2.5.3.4. Gestió del cicle de vida: activació i desinstal·lació. Pag. 73 y sgtes.
+
+Ver buenas prácticas 2.5.3.5 Bones pràctiques imprescindibles pag 79
+
+Ver 2.6 Shortcodes. Pag 87
+
+Alternativa a Google Maps (ahora piden pagar la licencia) => Open Street map, se paga por vista
+Los shortcodes se ejecutan cada vez que se carga la pagina, valorar alojarlos en cau sets con transients pag 95.
+La ventaja de los transients - sistema Redis - es que tienen una ttl incorporada: Time to life - periodo de vigencia antes de que caduquen. Cuando vence el ttl el registro se autodestruye así no tienes que andar revisando los registros para darlos de baja.
+Redis Se usa en banca para cerrar las sesiones cuando ha pasado el tiempo.
+Es muy fácil trabajar con Redis en Wordpress
+Etcetera.

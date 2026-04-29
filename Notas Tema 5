@@ -1,0 +1,44 @@
+Usar Digiocio como plataforma de pruebas ofrecen un mes de pruebas. Envian una factura, no pagarla.
+
+usar sufijo rflib.com
+cupon ORB7L2
+
+Yo creo una plataforma de pruebas en CD Mon
+
+http://proves952:TeZIqc1clz8E@provesot.com.mialias.net/
+
+Los servidores DNS - Domain Name System - son los enrutadores de los dominios al IP de los servidores donde están alojados
+
+Cuando contratas un hosting alquilas un espacio dentro de un servidor que aloja más webs. 
+Eso puede implicar problemas de reputacion de la IP si desde ese servidor otros clientes están enviando spam
+Hay hostings que tienen docker integrado
+
+IP - Internet Protocol
+Los hostings tienen IPs estáticas (lo que puede facilitar el hackeo)
+
+Pop3 ha quedado obsoleto
+
+seguridad: imap es lo quye se lleva ahora
+
+Dane: no recomienda activarlo
+
+
+## Configuracion estandar de wp en app/conf/.../php.ini.hbs
+
+Valores aconsejados minim // ideal en pag 39
+
+```php
+  ; Maxes
+  max_execution_time = 60 // 120 " tiempo máx de ejecucion de un script
+  max_input_time = 60 // 120 " tiempo máx que un script pot dedicar a analitzar dades d'entrada.
+  max_input_vars = 4000
+  memory_limit = 128M // 256M que puede consumir un script
+  post_max_size = 32Mb // 64 Mb peso máx de un POST ha de ser > o = que upload_max_filesize
+  upload_max_filesize = 32Mb // 64Mb
+  max_file_uploads = 20
+  output_buffering = 4096
+```
+
+En CD Mon se pueden configurar algunos de forma limitada en 
+Inici Panell de Control»Hostings»slicingpie.es»Configurar PHP
+

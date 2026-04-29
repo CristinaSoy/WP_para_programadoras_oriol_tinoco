@@ -1,0 +1,227 @@
+Para activar la s de https en Local: 
+Con el site cerrado en Overview, junto a SSL hacer click en Trust.
+Al activarlo se cambia el puerto
+
+# Temas
+
+Guternberg tiene que trabajar sobre un tema.
+Hay temas abiertos que se pueden modificar a voluntad con php.
+
+https://wordpress/themes : repositorio oficial
+Temas relevantes:
+● Astra
+● Kadence
+● GeneratePress
+● Neve
+
+El Javascript se tiene qeu cargar al final para que no ralentice la carga de la pagina
+
+## 3.6.1. Carpeta del tema - Template Hierarchy
+pag 46 y sgtes. Tema 3. Temas
+Los ficheros del tema están en PUBLIC/wp-content/themes
+- **style.css**  es donde se identifica que este es un tema. si está incompleto WP no lo mostrará en el panel de temas.
+- 404.php personalizarlo, si el tema no tiene este fichero, crearlo y grabarlo en la carpeta del tema.
+Si no, te enviará al error general
+
+Los temas que funcionan con bloques tienen menos ficheros: Pag 56
+- style.php siempre es fundamental.
+- theme.json: la configuracion global de estilos 
+
+nicedit.com : es un constructor wysiwyg muy recomendable, open source pero descontinuado desde el 2015
+
+## Práctica con temas
+
+Para aligerar peso, borramos en VSC las carpetas de los temas que no usamos.
+
+Instalamos Kadence
+
+## Tema hijo
+
+es recomendable trabajar con un tema hijo (cuando? como?)
+Para eso replicar el tema padre, crear una copia de la carpeta del tema padre y trabajar sobre ella
+
+**SocialMediaAutopublish:** te das de alta y las noticias que tu publicas las hace participar en las noticias que aparecen en las RRSS.
+
+No publicar el nombre del admin para evitar facilitar la info del user a los atacantes.
+
+mail para rgpd suele ser rgpd@tudominio.es
+
+## Para saber qué cookies usa tu web (o cualquiera)
+
+inspecccionar web(click dcho)/ network refrescar la página y en la tabla de abajo apareceran todos los ficheros que se están usando
+
+# Tema 4 Contenido personalizado 
+
+# Advanced Customized Field = ACF Campos personalizados: contenido estático pag 14
+
+Usar el plugin **Advanced Custom Fields**
+Advanced Customized Field = ACF
+
+Importante: WP usa HTML5 no HTML
+
+Práctica:
+Copiamos page-projectes.php desde el classroom dentro de la raiz del tema activo:
+
+```php
+  <?php
+  /*
+  Template Name: Plantilla Projectes Destacats
+  */
+  get_header(); // Carrega la capçalera de WordPress
+  ?>
+  
+  <main style="padding-top: 120px;">
+      <h1>Galeria de Projectes Destacats</h1>
+  
+      <div class="llista-projectes" style="padding-top: 120px;">
+  
+          <?php
+          // Llista dels noms dels camps de grup que hem creat
+          $camps_projectes = array('projecte_1', 'projecte_2', 'projecte_3');
+  
+          // 1. Recórrer cada un dels noms dels camps de grup fixos
+          foreach ($camps_projectes as $camp_grup) {
+  
+              // 2. Obtenir TOTES les dades del grup com un array.
+              // Si el grup no està omplert, $grup_dades serà false.
+              $grup_dades = get_field($camp_grup);
+  
+              // 3. Comprovar si el camp de grup conté dades
+              if ($grup_dades):
+  
+                  // 4. Accedir a les dades directament des de l'array
+                  $nom = $grup_dades['nom'];
+                  $imatge_array = $grup_dades['imatge'];
+                  $descripcio = $grup_dades['descripcio'];
+                  $enllac = $grup_dades['enllac'];
+  
+                  // 5. Mostrar el contingut
+          ?>
+                  <div class="projecte-item">
+                      <?php if ($imatge_array): ?>
+                          <img src="<?php echo esc_url($imatge_array['url']); ?>" alt="<?php echo esc_attr($imatge_array['alt']); ?>">
+                      <?php endif; ?>
+  
+                      <h2><?php echo esc_html($nom); ?></h2>
+                      <p><?php echo esc_html($descripcio); ?></p>
+  
+                      <?php if ($enllac): ?>
+                          <a href="<?php echo esc_url($enllac); ?>" target="_blank">Veure Projecte</a>
+                      <?php endif; ?>
+                  </div>
+          <?php
+              endif;
+          }
+          ?>
+  
+      </div>
+  
+      <?php
+      // Aquesta comprovació final serveix per mostrar un missatge si no hi ha cap projecte.
+      if (! get_field('projecte_1') && ! get_field('projecte_2') && ! get_field('projecte_3')) {
+          echo '<p>Encara no s\'han afegit projectes destacats.</p>';
+      }
+      ?>
+  </main>
+  
+  <?php
+  get_footer(); // Carrega el peu de pàgina de WordPress 
+  ?>
+```
+
+Una vez añadido este fichero aparece una plantilla nueva cuando quieres añadir una nueva pagina en la seccion de plantillas, en el bloque de diseño de la derecha.
+Para acceder a las opciones de los campos creados en el panel de admin ver opcion ACF
+
+Añadir grupo de campos, 
+
+Pag 18. Abajo en **Reglas de ubicacion** decir que es una plantilla de página y que es igual al nombre de la plantilla que le has dado y que será el que usarás al crear la pagina que tenga que usar esta plantilla
+
+Volver arriba y declarar los 4 subcampos que hemos declarado en el fichero page-projectes.php
+
+En la pestaña ACF/ General creamos un nuevo Grupo de campos.
+El campo 1 es el primer elemento del array. Se tendran que crear los subcampos del primer registro que serán los nombres que hemos definido en el php.
+Repetir este proceso para los otros 2 proyectos. (Se puede duplicar el campo)
+
+
+
+## 4.2 Tipus de contingut personalitzat (Custom Post Types). pag 27 CPTs
+
+No usar para proyectos pequeños
+4.2.8 Creació d’un Portfoli Escalable amb CPT i ACF pag 36
+
+Instalar plugin: Custom Post Type ui 
+
+Creamos un fichero page-portfoli.php en la raiz del tema activo con este codigo:
+
+```php
+  <?php
+/*
+Template Name: Plantilla Portfoli CPT
+*/
+get_header();
+?>
+
+<main style="padding-top: 120px;">
+    <h1>El Nostre Portfoli</h1>
+
+    <div class="llista-projectes" style="padding-top: 120px;">
+
+        <?php
+        // 1. Definir la consulta per obtenir tots els posts del CPT 'projecte'
+        $args = array(
+            'post_type'      => 'projecte', // L'slug del CPT
+            'posts_per_page' => -1,          // Mostrar tots els projectes
+            'post_status'    => 'publish'    // Només els publicats
+        );
+
+        $projectes_query = new WP_Query($args);
+
+        // 2. Començar el bucle de WordPress
+        if ($projectes_query->have_posts()) :
+            while ($projectes_query->have_posts()) : $projectes_query->the_post();
+
+                // 3. Obtenir els camps d'ACF per al Projecte actual
+                $url_projecte = get_field('url_projecte');
+                $client = get_field('client');
+                $tecnologies = get_field('tecnologies');
+
+                // 4. Mostrar el contingut
+        ?>
+                <div class="projecte-item">
+                    <?php if (has_post_thumbnail()) : ?>
+                        <img src="<?php the_post_thumbnail_url('medium'); ?>" alt="<?php the_title_attribute(); ?>">
+                    <?php endif; ?>
+
+                    <h2><?php the_title(); ?></h2>
+                    <p><strong>Client:</strong> <?php echo esc_html($client); ?></p>
+                    <p><strong>Tecnologies:</strong> <?php echo esc_html($tecnologies); ?></p>
+
+                    <?php if ($url_projecte) : ?>
+                        <a href="<?php echo esc_url($url_projecte); ?>" target="_blank">Veure Projecte</a>
+                    <?php endif; ?>
+                </div>
+        <?php
+            endwhile;
+
+            // 5. Reinicialitzar les dades de la consulta principal (és una bona pràctica). 
+            // Seria como hacer unset($nom)
+            wp_reset_postdata();
+
+        else :
+            // No s'ha trobat cap projecte
+            echo '<p>Encara no hi ha projectes al portfoli.</p>';
+        endif;
+        ?>
+
+    </div>
+</main>
+
+<?php
+get_footer();
+?>
+```
+
+
+Tip **slim php** :  un framework de php con solo lo básico para APIs y muy potente y recomendable
+Seguir los apuntes Tema 4pag 37
+Nota: no se puede cambiar el slug una vez creado! 
