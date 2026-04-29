@@ -1,0 +1,45 @@
+## Internacionalizacion y localizacion
+
+Ver apuntes
+
+Plugins
+
+plugins de traduccion: son de pago
+ vs 
+herramientas de traduccion : Loco Translate versión free bastante completa.
+
+Atencion: 
+para añadir un idioma nuevo en Loco Translate una vez instalado has de entrar en 
+has de ir a temas / elegir el tema que quieras / alla puedes añadir el idioma nuevo
+idem con los plugins
+se abre una ventana de traduccion asistida pero tu tienes que traducir todos los strings.
+
+## Multisite
+
+apropiado cuando quieres desplegar de forma controlada tu web en distintos paises.
+Puedes decidir que plugins y que temas se pueden usar y el admin de un sitio solo podrá acceder a su site
+
+Incluso se puede usar una unica DB
+
+Pensarselo bien porque es complicadillo
+
+Se ha de activar la funcionalidad de red en los ficheros:
+wp-config.php y .htaccess
+con permisos de administrador
+
+1) En wp-config.php
+
+```php
+
+define('WP__ALLOW_MULTISITE', true);
+
+```
+2) Desactivar todos los pluginn
+3) etc seguir apuntes tema 6
+
+El usuario que teniamos como Admin se convierte en SuperAdmin con acceso a todos los sitios y se crea un admin nuevo por casa sitio nuevo creado.
+Los plugins se activaran a nivel global
+El superAdmin habilita permisos para cada plugin y admin local
+Se pueden clonar sitios para completar la red.
+
+

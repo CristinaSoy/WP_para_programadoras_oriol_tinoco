@@ -42,3 +42,22 @@ Valores aconsejados minim // ideal en pag 39
 En CD Mon se pueden configurar algunos de forma limitada en 
 Inici Panell de Control»Hostings»slicingpie.es»Configurar PHP
 
+<details> 
+<summary>Para migrar la web de local al hosting:</summary>
+
+1) Migrar la base de datos
+En Local/database/Open Admin Neo / Exportar
+En el hosting importar DB
+
+2) Copiar todos los ficheros de Public:
+En el explorador crear un zip con todo l contenido de la carpeta public
+Si es el caso, eliminar .git y .vscode
+
+**Ctrl + A** para elegir todos los ficheros y crear un zip
+
+</details>
+
+wp-config.php
+
+define( 'DB_HOST', 'localhost' ); en lugar de localhost tendré que poner la IP
+
